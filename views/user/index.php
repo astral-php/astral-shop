@@ -11,7 +11,7 @@
 
     <?php if ($auth->is(\Core\Auth\Role::Admin)): ?>
         <a href="/users/create"
-           class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2 rounded-xl transition shadow text-sm">
+           class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl transition shadow text-sm">
             + Nouvel utilisateur
         </a>
     <?php endif ?>
@@ -21,7 +21,7 @@
     <div class="bg-white rounded-2xl border border-dashed border-gray-200 p-16 text-center text-gray-400">
         Aucun utilisateur enregistré.
         <?php if ($auth->is(\Core\Auth\Role::Admin)): ?>
-            <a href="/users/create" class="text-indigo-500 hover:underline ml-1">Créer le premier</a>.
+            <a href="/users/create" class="text-blue-500 hover:underline ml-1">Créer le premier</a>.
         <?php endif ?>
     </div>
 <?php else: ?>
@@ -44,7 +44,7 @@
                     <td class="px-6 py-4 font-medium text-gray-800">
                         <?= htmlspecialchars($user->name, ENT_QUOTES, 'UTF-8') ?>
                         <?php if ($user->id === $auth->id()): ?>
-                            <span class="ml-1 text-xs text-indigo-400">(vous)</span>
+                            <span class="ml-1 text-xs text-blue-400">(vous)</span>
                         <?php endif ?>
                     </td>
                     <td class="px-6 py-4 text-sm text-gray-500">
@@ -54,7 +54,7 @@
                         <span class="inline-flex items-center text-xs font-semibold px-2 py-0.5 rounded-full
                             <?= $user->role === 'admin'
                                 ? 'bg-amber-100 text-amber-700'
-                                : 'bg-indigo-50 text-indigo-600' ?>">
+                                : 'bg-blue-50 text-blue-600' ?>">
                             <?= htmlspecialchars(ucfirst($user->role), ENT_QUOTES, 'UTF-8') ?>
                         </span>
                     </td>
@@ -63,7 +63,7 @@
                     </td>
                     <td class="px-6 py-4 text-right">
                         <a href="/users/<?= $user->id ?>"
-                           class="text-indigo-600 hover:text-indigo-800 text-sm font-medium transition">
+                           class="text-blue-600 hover:text-blue-800 text-sm font-medium transition">
                             Voir &rarr;
                         </a>
                     </td>

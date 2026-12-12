@@ -7,7 +7,7 @@ $phone = htmlspecialchars((string) ($legal['phone'] ?? ''), ENT_QUOTES, 'UTF-8')
 $siret = htmlspecialchars((string) ($legal['siret'] ?? ''), ENT_QUOTES, 'UTF-8');
 $returnDays = (int) ($legal['return_days'] ?? 14);
 $contact = $email !== ''
-    ? '<a href="mailto:' . $email . '">' . $email . '</a>'
+    ? '<a class="nova-link" href="mailto:' . $email . '">' . $email . '</a>'
     : '[e-mail boutique]';
 require __DIR__ . '/_layout_start.php';
 ?>
@@ -29,7 +29,7 @@ require __DIR__ . '/_layout_start.php';
         <?php if ($phone !== ''): ?><br>Téléphone : <?= $phone ?><?php endif ?>
     </p>
     <p>Les mentions légales complètes (hébergeur, directeur de publication, etc.) sont disponibles sur la page
-       <a href="/mentions-legales">Mentions légales</a>.</p>
+       <a class="nova-link" href="/mentions-legales">Mentions légales</a>.</p>
 
     <h2 style="color:var(--text);font-size:1.1rem;margin-top:1.25rem">3. Produits</h2>
     <p>Les produits proposés à la vente sont ceux figurant sur le site au jour de la consultation,
@@ -72,7 +72,7 @@ require __DIR__ . '/_layout_start.php';
     <p>Le transfert des risques intervient à la remise du colis au Client ou selon les règles applicables
        au mode de transport. En cas de colis visiblement endommagé à la livraison, le Client doit formuler
        des réserves auprès du transporteur et contacter le Vendeur sans délai
-       (voir aussi <a href="/retours">politique de retour — produit endommagé</a>).</p>
+       (voir aussi <a class="nova-link" href="/retours">politique de retour — produit endommagé</a>).</p>
 
     <h2 style="color:var(--text);font-size:1.1rem;margin-top:1.25rem">8. Droit de rétractation</h2>
     <p>Conformément aux articles L221-18 et suivants du Code de la consommation, le Client dispose d’un délai de
@@ -81,7 +81,7 @@ require __DIR__ . '/_layout_start.php';
        sous réserve des exceptions légales (produits personnalisés, denrées rapidement périssables,
        biens descellés ne pouvant être renvoyés pour des raisons d’hygiène, etc.).</p>
     <p>Les modalités pratiques (demande, renvoi, frais) sont détaillées dans la
-       <a href="/retours">politique de retour et de rétractation</a>.</p>
+       <a class="nova-link" href="/retours">politique de retour et de rétractation</a>.</p>
 
     <h2 style="color:var(--text);font-size:1.1rem;margin-top:1.25rem">9. Retours et remboursements</h2>
     <p>Sauf exception acceptée par le Vendeur (commande non expédiée, motif particulier),
@@ -99,7 +99,7 @@ require __DIR__ . '/_layout_start.php';
        dans les conditions prévues par le Code de la consommation et le Code civil.
        Ces garanties s’appliquent indépendamment du droit de rétractation.
        Pour un produit endommagé ou non conforme à la réception, voir la procédure dédiée sur
-       <a href="/retours">/retours</a>.</p>
+       <a class="nova-link" href="/retours">politique de retour</a>.</p>
 
     <h2 style="color:var(--text);font-size:1.1rem;margin-top:1.25rem">11. Responsabilité</h2>
     <p>Le Vendeur ne saurait être tenu responsable des dommages résultant d’une mauvaise utilisation des produits,
@@ -108,7 +108,7 @@ require __DIR__ . '/_layout_start.php';
 
     <h2 style="color:var(--text);font-size:1.1rem;margin-top:1.25rem">12. Données personnelles</h2>
     <p>Les données collectées sont nécessaires au traitement des commandes et à la relation client.
-       Pour plus d’informations : <a href="/confidentialite">Politique de confidentialité</a>.</p>
+       Pour plus d’informations : <a class="nova-link" href="/confidentialite">Politique de confidentialité</a>.</p>
 
     <h2 style="color:var(--text);font-size:1.1rem;margin-top:1.25rem">13. Médiation et litiges</h2>
     <p>En cas de litige, le Client est invité à contacter d’abord le Vendeur à l’adresse <?= $contact ?>

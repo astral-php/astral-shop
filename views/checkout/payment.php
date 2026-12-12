@@ -51,7 +51,7 @@ $submitLabel = $submitLabels[$selected] ?? 'Confirmer';
     $checkoutBusy = false;
     require dirname(__DIR__) . '/partials/checkout-steps.php';
     ?>
-    <p class="admin-nav"><a href="/checkout/shipping">← Livraison</a></p>
+    <p class="admin-nav"><a class="nova-link" href="/checkout/shipping">← Livraison</a></p>
 
     <div class="cart-summary" style="margin-bottom:1.25rem">
         <p style="margin:0 0 0.75rem;font-weight:600">Récapitulatif</p>
@@ -148,8 +148,8 @@ $submitLabel = $submitLabels[$selected] ?? 'Confirmer';
         <button type="submit" class="btn-block" id="checkout-payment-submit"><?= htmlspecialchars($submitLabel, ENT_QUOTES, 'UTF-8') ?></button>
         <p class="product-detail__note" style="margin:0.75rem 0 0">
             Avant confirmation, vous pouvez encore
-            <a href="/checkout/shipping">modifier la livraison</a>
-            ou <a href="/checkout">l’adresse</a>.
+            <a class="nova-link" href="/checkout/shipping">modifier la livraison</a>
+            ou <a class="nova-link" href="/checkout">l’adresse</a>.
         </p>
     </form>
 </section>

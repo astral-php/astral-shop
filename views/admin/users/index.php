@@ -16,7 +16,7 @@ $filters = [
         <p class="text-sm text-slate-500">Séparez les gestionnaires (back-office) des clients boutique.</p>
     </div>
     <a href="/admin/users/create"
-       class="inline-flex items-center rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 transition">
+       class="inline-flex items-center rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 transition">
         + Nouveau compte
     </a>
 </div>
@@ -25,8 +25,8 @@ $filters = [
     <?php foreach ($filters as $key => $label): ?>
         <a href="<?= $key === '' ? '/admin/users' : '/admin/users?role=' . rawurlencode($key) ?>"
            class="text-sm rounded-full px-3 py-1.5 border <?= $filter_role === $key
-               ? 'bg-indigo-50 border-indigo-200 text-indigo-700 font-semibold'
-               : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-200' ?>">
+               ? 'bg-blue-50 border-blue-200 text-blue-700 font-semibold'
+               : 'bg-white border-slate-200 text-slate-600 hover:border-blue-200' ?>">
             <?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?>
         </a>
     <?php endforeach ?>
@@ -67,12 +67,12 @@ $filters = [
                     ? 'bg-amber-100 text-amber-800 border border-amber-200'
                     : 'bg-slate-100 text-slate-600 border border-slate-200';
                 ?>
-                <tr class="hover:bg-slate-50/80 <?= $isSelf ? 'bg-indigo-50/40' : '' ?>">
+                <tr class="hover:bg-slate-50/80 <?= $isSelf ? 'bg-blue-50/40' : '' ?>">
                     <td class="px-5 py-4">
                         <p class="font-medium text-slate-800 text-sm">
                             <?= htmlspecialchars($user->name, ENT_QUOTES, 'UTF-8') ?>
                             <?php if ($isSelf): ?>
-                                <span class="ml-1 text-xs text-indigo-400 font-normal">(vous)</span>
+                                <span class="ml-1 text-xs text-blue-400 font-normal">(vous)</span>
                             <?php endif ?>
                         </p>
                         <p class="text-xs text-slate-400 font-mono">#<?= (int) $user->id ?></p>
@@ -102,7 +102,7 @@ $filters = [
                                     <option value="user" <?= $user->role === 'user' ? 'selected' : '' ?>>Client</option>
                                 </select>
                                 <button type="submit"
-                                        class="text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg">
+                                        class="text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg">
                                     OK
                                 </button>
                             </form>

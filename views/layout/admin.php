@@ -13,7 +13,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/shop.css">
+    <link rel="stylesheet" href="/css/shop.css?v=18-8">
     <?php $primary = (string) ($shop['primary'] ?? '#0f6b4c'); ?>
     <style>
         :root {
@@ -37,7 +37,7 @@
     <aside class="hidden md:flex md:w-60 md:flex-col bg-slate-900 text-slate-300">
         <div class="h-14 flex flex-col justify-center px-4 border-b border-slate-800">
             <span class="text-white font-semibold tracking-tight truncate"><?= htmlspecialchars($storeName, ENT_QUOTES, 'UTF-8') ?></span>
-            <span class="text-[10px] uppercase tracking-wider text-indigo-300/90">Back-office</span>
+            <span class="text-[10px] uppercase tracking-wider text-blue-300/90">Back-office</span>
         </div>
         <nav class="flex-1 p-3 space-y-1 text-sm">
             <?php
@@ -75,7 +75,7 @@
             <h1 class="text-sm font-semibold text-slate-700 truncate">
                 <?= htmlspecialchars($title ?? 'Admin', ENT_QUOTES, 'UTF-8') ?>
             </h1>
-            <a href="/" class="text-xs font-medium text-indigo-600 hover:text-indigo-800 shrink-0">Voir la boutique</a>
+            <a href="/" class="text-xs font-medium text-blue-600 hover:text-blue-800 shrink-0">Voir la boutique</a>
         </header>
 
         <!-- Nav mobile -->

@@ -22,6 +22,21 @@ final class ProductDao extends AbstractDao
         return Product::class;
     }
 
+    public function findById(int $id): ?Product
+    {
+        $rows = $this->query(
+            "SELECT p.*, c.name AS category_name
+             FROM {$this->getTable()} p
+             LEFT JOIN categories c ON c.id = p.category_id
+             WHERE p.id = :id
+             LIMIT 1",
+            [':id' => $id],
+        );
+
+        /** @var Product|null */
+        return $rows[0] ?? null;
+    }
+
     public function findBySlug(string $slug): ?Product
     {
         $rows = $this->query(

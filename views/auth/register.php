@@ -55,7 +55,7 @@
 
         <p class="auth-footer">
             Déjà inscrit ?
-            <a href="/login<?= !empty($redirect) && $redirect !== '/' ? '?redirect=' . rawurlencode((string) $redirect) : '' ?>">Se connecter</a>
+            <a class="nova-link" href="/login<?= !empty($redirect) && $redirect !== '/' ? '?redirect=' . rawurlencode((string) $redirect) : '' ?>">Se connecter</a>
         </p>
     </div>
 </div>

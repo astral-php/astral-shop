@@ -7,7 +7,7 @@
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
         <div class="flex items-center gap-4 mb-6">
             <!-- Avatar initiales -->
-            <div class="w-14 h-14 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xl">
+            <div class="w-14 h-14 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xl">
                 <?= mb_strtoupper(mb_substr($user->name, 0, 1)) ?>
             </div>
             <div>
@@ -20,7 +20,7 @@
                     <span class="inline-flex items-center text-xs font-semibold px-2 py-0.5 rounded-full
                         <?= $user->role === 'admin'
                             ? 'bg-amber-100 text-amber-700 border border-amber-200'
-                            : 'bg-indigo-50 text-indigo-600 border border-indigo-100' ?>">
+                            : 'bg-blue-50 text-blue-600 border border-blue-100' ?>">
                         <?= htmlspecialchars(ucfirst($user->role), ENT_QUOTES, 'UTF-8') ?>
                     </span>
                     <!-- Badge vérification e-mail -->

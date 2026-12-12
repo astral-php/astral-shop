@@ -12,13 +12,13 @@ $store = (string) ($shop['store_name'] ?? 'Astral Shop');
             <?= htmlspecialchars((string) ($shop['hero_lead'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
         </p>
         <div class="shop-hero__actions">
-            <a class="btn btn-primary" href="/boutique">Explorer la boutique</a>
+            <a class="nova-btn nova-btn-primary" href="/boutique">Explorer la boutique</a>
             <?php if (!$auth->check()): ?>
-                <a class="btn btn-ghost" href="/login">Connexion</a>
+                <a class="nova-btn nova-btn-outline" href="/login">Connexion</a>
             <?php elseif ($auth->is(\Core\Auth\Role::Admin)): ?>
-                <a class="btn btn-ghost" href="/admin/orders">Espace admin</a>
+                <a class="nova-btn nova-btn-outline" href="/admin/orders">Espace admin</a>
             <?php else: ?>
-                <a class="btn btn-ghost" href="/orders">Mes commandes</a>
+                <a class="nova-btn nova-btn-outline" href="/orders">Mes commandes</a>
             <?php endif ?>
         </div>
     </div>

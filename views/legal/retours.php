@@ -10,7 +10,7 @@ $returnAddrHtml = $storeAddress !== ''
 $email = htmlspecialchars((string) ($legal['email'] ?? ''), ENT_QUOTES, 'UTF-8');
 $returnDays = (int) ($legal['return_days'] ?? 14);
 $contact = $email !== ''
-    ? '<a href="mailto:' . $email . '">' . $email . '</a>'
+    ? '<a class="nova-link" href="mailto:' . $email . '">' . $email . '</a>'
     : '[e-mail boutique]';
 require __DIR__ . '/_layout_start.php';
 ?>
@@ -73,7 +73,7 @@ require __DIR__ . '/_layout_start.php';
             selon la situation et les garanties légales applicables.</li>
     </ol>
     <p>Les garanties légales de conformité et des vices cachés s’appliquent indépendamment de cette procédure
-       et du droit de rétractation (voir <a href="/cgv">CGV</a>).</p>
+       et du droit de rétractation (voir <a class="nova-link" href="/cgv">CGV</a>).</p>
 
     <h2 style="color:var(--text);font-size:1.1rem;margin-top:1.25rem">7. Exceptions (sans retour physique)</h2>
     <p>Certains cas peuvent permettre un remboursement sans renvoi du colis, après examen par le Vendeur :
@@ -82,6 +82,8 @@ require __DIR__ . '/_layout_start.php';
 
     <h2 style="color:var(--text);font-size:1.1rem;margin-top:1.25rem">8. Contact</h2>
     <p><?= $contact ?></p>
-    <p style="font-size:0.9rem;margin-top:1rem">Voir aussi : <a href="/cgv">Conditions générales de vente</a>
-       · <a href="/mentions-legales">Mentions légales</a></p>
+    <p class="legal-page__related">
+        <a class="nova-btn nova-btn-outline nova-btn-sm" href="/cgv">Conditions générales de vente</a>
+        <a class="nova-btn nova-btn-outline nova-btn-sm" href="/mentions-legales">Mentions légales</a>
+    </p>
 <?php require __DIR__ . '/_layout_end.php'; ?>

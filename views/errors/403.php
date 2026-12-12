@@ -10,7 +10,7 @@
             <?= htmlspecialchars(get_class($exception), ENT_QUOTES, 'UTF-8') ?>
         </p>
     <?php endif ?>
-    <a href="/" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-xl transition shadow">
+    <a href="/" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl transition shadow">
         &larr; Retour à l'accueil
     </a>
 </div>

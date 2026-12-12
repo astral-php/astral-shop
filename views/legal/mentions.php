@@ -23,7 +23,7 @@ require __DIR__ . '/_layout_start.php';
         <?php if ($vat !== ''): ?>N° TVA intracommunautaire : <?= $vat ?><br><?php else: ?>
         <span style="color:var(--muted);font-size:0.9rem">N° TVA : [à renseigner si assujetti — SHOP_LEGAL_VAT]</span><br>
         <?php endif ?>
-        <?php if ($email !== ''): ?>E-mail : <a href="mailto:<?= $email ?>"><?= $email ?></a><br><?php endif ?>
+        <?php if ($email !== ''): ?>E-mail : <a class="nova-link" href="mailto:<?= $email ?>"><?= $email ?></a><br><?php endif ?>
         <?php if ($phone !== ''): ?>Téléphone : <?= $phone ?><br><?php endif ?>
     </p>
     <p style="font-size:0.9rem">Pour une activité commerciale, l’identification de l’éditeur (raison sociale, adresse, SIRET)
@@ -41,9 +41,9 @@ require __DIR__ . '/_layout_start.php';
        intellectuelle. Toute reproduction, représentation ou exploitation non autorisée est interdite.</p>
 
     <h2 style="color:var(--text);font-size:1.1rem;margin-top:1.25rem">5. Documents connexes</h2>
-    <p>
-        <a href="/cgv">Conditions générales de vente</a> ·
-        <a href="/retours">Politique de retour</a> ·
-        <a href="/confidentialite">Confidentialité</a>
+    <p class="legal-page__related">
+        <a class="nova-btn nova-btn-outline nova-btn-sm" href="/cgv">Conditions générales de vente</a>
+        <a class="nova-btn nova-btn-outline nova-btn-sm" href="/retours">Politique de retour</a>
+        <a class="nova-btn nova-btn-outline nova-btn-sm" href="/confidentialite">Confidentialité</a>
     </p>
 <?php require __DIR__ . '/_layout_end.php'; ?>

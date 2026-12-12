@@ -37,10 +37,10 @@ $redirect = $redirect ?? '/boutique';
                 <input type="hidden" name="product_id" value="<?= (int) $product->id ?>">
                 <input type="hidden" name="qty" value="1">
                 <input type="hidden" name="redirect" value="<?= htmlspecialchars((string) $redirect, ENT_QUOTES, 'UTF-8') ?>">
-                <button type="submit" class="btn btn-primary product-card__btn">Ajouter au panier</button>
+                <button type="submit" class="nova-btn nova-btn-primary product-card__btn">Ajouter au panier</button>
             </form>
         <?php else: ?>
-            <button type="button" class="btn btn-ghost product-card__btn" disabled>Indisponible</button>
+            <button type="button" class="nova-btn nova-btn-outline product-card__btn" disabled>Indisponible</button>
         <?php endif ?>
     </div>
     <?php endif ?>

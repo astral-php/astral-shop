@@ -14,7 +14,7 @@ $items = $items ?? [];
             <li>
                 <?php if (!empty($item['href'])): ?>
                     <a href="<?= htmlspecialchars((string) $item['href'], ENT_QUOTES, 'UTF-8') ?>"
-                       class="hover:text-indigo-600 transition">
+                       class="hover:text-blue-600 transition">
                         <?= htmlspecialchars((string) $item['label'], ENT_QUOTES, 'UTF-8') ?>
                     </a>
                 <?php else: ?>

@@ -5,10 +5,10 @@
 /** @var array<string, mixed> $shop */
 $store = (string) ($shop['store_name'] ?? 'Astral Shop');
 ?>
-<section class="shop-hero shop-hero--nova" style="padding:1.75rem 1.5rem">
+<section class="shop-hero shop-hero--nova shop-hero--page">
     <div class="shop-hero__copy">
         <p class="eyebrow"><?= htmlspecialchars($store, ENT_QUOTES, 'UTF-8') ?></p>
-        <h1 style="font-size:clamp(1.55rem,3vw,2.1rem)"><?= htmlspecialchars(
+        <h1 class="shop-hero__title--page"><?= htmlspecialchars(
             $category?->name ?? 'Boutique',
             ENT_QUOTES,
             'UTF-8',

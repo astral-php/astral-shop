@@ -5,6 +5,19 @@ Toutes les versions notables de ce projet seront documentées ici.
 Le format s’inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 et ce projet adhère au [Versionnage Sémantique](https://semver.org/lang/fr/).
 
+## [Unreleased]
+
+### Modifié
+
+- **Shop 2.2c — storefront Nova 1.8** : `astral-nova-design ^1.5`, CDN `nova-css@1.8.0` (sans `nova:publish`), layout `data-nova-*` Premium pale.
+- Catalogue / fiche / panier / auth / checkout / pages légales alignés `nova-btn` / `nova-link` / compositions `shop.css`.
+- Admin produits : actions Modifier / Supprimer en boutons icône.
+- `ProductDao::findById` joint `categories` (affichage panier) ; schémas de tests unitaires mis à jour.
+
+### Hors scope (reporté)
+
+- Back-office admin encore Tailwind CDN (hors storefront).
+
 ## [2.0.2] — 2026-10-31
 
 ### Corrigé

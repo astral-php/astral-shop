@@ -23,9 +23,10 @@ return [
     'tagline'      => $_ENV['SHOP_TAGLINE']      ?? 'Commerce moderne, expérience soignée',
     'hero_title'   => $_ENV['SHOP_HERO_TITLE']   ?? 'Une boutique claire, rapide et professionnelle',
     'hero_lead'    => $_ENV['SHOP_HERO_LEAD']    ?? 'Découvrez une sélection soignée — design épuré, parcours fluide, paiement sécurisé.',
-    // Palette type Nova (indigo) — distincte du vert starter / blog
-    'primary'      => $_ENV['SHOP_PRIMARY']      ?? '#4f46e5',
-    'accent'       => $_ENV['SHOP_ACCENT']       ?? '#4f46e5',
+    // Palette Nova blue — distincte du vert starter / indigo website / orange blog
+    'nova_theme'   => 'blue',
+    'primary'      => $_ENV['SHOP_PRIMARY']      ?? '#2563eb',
+    'accent'       => $_ENV['SHOP_ACCENT']       ?? '#2563eb',
     'currency'     => $_ENV['SHOP_CURRENCY']     ?? 'EUR',
     'currency_symbol' => ($_ENV['SHOP_CURRENCY_SYMBOL'] ?? '') !== ''
         ? (string) $_ENV['SHOP_CURRENCY_SYMBOL']

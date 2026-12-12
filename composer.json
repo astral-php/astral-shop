@@ -21,6 +21,7 @@
     "require": {
         "php": "^8.3",
         "astral-php/astral-core": "^2.1",
+        "astral-php/astral-nova-design": "^1.5",
         "astral-php/astral-payment": "^0.2",
         "astral-php/astral-paypal": "^0.2",
         "astral-php/astral-shipping": "^0.6",

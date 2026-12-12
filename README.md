@@ -5,8 +5,10 @@ Boutique e-commerce pour l’écosystème [Astral](https://github.com/astral-php
 [![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net)
 [![Version](https://img.shields.io/badge/version-2.0.2-blue)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Tests](https://img.shields.io/badge/tests-PHPUnit-9933CC)](./phpunit.xml)
 
-> **Version 1.5.0** — worker (mail/PDF), stock idempotent, cache catalogue, checklist prod.  
+> **Unreleased (2.2c)** — storefront **Nova CSS 1.8** (CDN) · meta `astral-nova-design ^1.5`.  
+> **1.5.0** — worker (mail/PDF), stock idempotent, cache catalogue, checklist prod.  
 
 > **Ouvrir une boutique** reste à la charge du marchand : identité, textes, paiements, port, exploitation.  
 > → Documentation : **[docs/README.md](./docs/README.md)** · guides dans [`docs/Installation/`](./docs/Installation/)
@@ -29,7 +31,7 @@ Boutique e-commerce pour l’écosystème [Astral](https://github.com/astral-php
 | Remboursements | Demande client, RIB offline, accept/refus, Stripe / marquage offline |
 | Retours | Délai, réception admin / dispense, refund verrouillé tant que non reçu |
 | Légal | Pages modèles CGV / mentions / retours / confidentialité + `SHOP_LEGAL_*` |
-| UI | Indigo Nova-like (`#4f46e5`), `astral-template` admin |
+| UI | Storefront **Nova 1.8** CDN (`data-nova-univers=premium`) · admin Tailwind (reporté) |
 
 **1.1.1 :** PayPal Orders v2. **1.5.0 :** worker + stock + cache + prod checklist.  
 Sendcloud / API étiquettes → plus tard.

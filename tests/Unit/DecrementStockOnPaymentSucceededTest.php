@@ -28,6 +28,11 @@ final class DecrementStockOnPaymentSucceededTest extends TestCase
         $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
         $this->pdo->exec(<<<'SQL'
+            CREATE TABLE categories (
+                id INTEGER PRIMARY KEY,
+                name TEXT NOT NULL,
+                slug TEXT NOT NULL UNIQUE
+            );
             CREATE TABLE products (
                 id INTEGER PRIMARY KEY,
                 category_id INTEGER NULL,

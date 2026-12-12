@@ -36,7 +36,7 @@
         <?php endif ?>
 
         <p class="auth-footer">
-            <a href="/login">← Retour à la connexion</a>
+            <a class="nova-link" href="/login">← Retour à la connexion</a>
         </p>
     </div>
 </div>

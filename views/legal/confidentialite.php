@@ -22,7 +22,7 @@ require __DIR__ . '/_layout_start.php';
     <h2 style="color:var(--text);font-size:1.1rem;margin-top:1.25rem">5. Durée et droits</h2>
     <p>Conservation limitée aux durées légales et opérationnelles. Vous disposez des droits d’accès, rectification,
        effacement, limitation, opposition et portabilité, dans les conditions prévues par le RGPD.
-       Contact : <?php if ($email !== ''): ?><a href="mailto:<?= $email ?>"><?= $email ?></a><?php else: ?>[e-mail]<?php endif ?>.
+       Contact : <?php if ($email !== ''): ?><a class="nova-link" href="mailto:<?= $email ?>"><?= $email ?></a><?php else: ?>[e-mail]<?php endif ?>.
        Vous pouvez également saisir la CNIL.</p>
 
     <h2 style="color:var(--text);font-size:1.1rem;margin-top:1.25rem">6. Cookies</h2>

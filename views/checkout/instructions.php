@@ -101,14 +101,14 @@ if (is_string($order->payment_due_at) && $order->payment_due_at !== '') {
     <?php endif ?>
 
     <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;margin-top:1rem">
-        <a class="btn btn-primary" href="/orders/<?= (int) $order->id ?>">Voir ma commande</a>
-        <a class="btn btn-ghost" href="/boutique">Retour à la boutique</a>
+        <a class="nova-btn nova-btn-primary" href="/orders/<?= (int) $order->id ?>">Voir ma commande</a>
+        <a class="nova-btn nova-btn-outline" href="/boutique">Retour à la boutique</a>
     </div>
 
     <?php if ($order->isOpen()): ?>
         <p class="product-detail__note" style="margin:1.25rem 0 0">
             Besoin d’un autre moyen ?
-            <a href="/checkout/change-payment/<?= (int) $order->id ?>">Changer de moyen de paiement</a>
+            <a class="nova-link" href="/checkout/change-payment/<?= (int) $order->id ?>">Changer de moyen de paiement</a>
             (annule cette commande et recommence l’étape Validation).
         </p>
     <?php endif ?>

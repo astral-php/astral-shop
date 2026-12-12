@@ -37,11 +37,30 @@ $symbol = (string) ($shop['currency_symbol'] ?? '€');
                         <td><?= htmlspecialchars((string) ($p->category_name ?? '—'), ENT_QUOTES, 'UTF-8') ?></td>
                         <td><?= $p->isActive() ? 'Oui' : 'Non' ?></td>
                         <td class="actions">
-                            <a href="/admin/products/<?= (int) $p->id ?>/edit">Modifier</a>
+                            <a class="admin-icon-btn"
+                               href="/admin/products/<?= (int) $p->id ?>/edit"
+                               title="Modifier"
+                               aria-label="Modifier <?= htmlspecialchars($p->name, ENT_QUOTES, 'UTF-8') ?>">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <path d="M12 20h9"/>
+                                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                                </svg>
+                            </a>
                             <form method="POST" action="/admin/products/<?= (int) $p->id ?>/delete"
                                   onsubmit="return confirm('Supprimer ce produit ?');">
                                 <?= $csrf->field() ?>
-                                <button type="submit" class="link-danger">Supprimer</button>
+                                <button type="submit"
+                                        class="admin-icon-btn admin-icon-btn--danger"
+                                        title="Supprimer"
+                                        aria-label="Supprimer <?= htmlspecialchars($p->name, ENT_QUOTES, 'UTF-8') ?>">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                        <path d="M3 6h18"/>
+                                        <path d="M8 6V4h8v2"/>
+                                        <path d="M19 6l-1 14H6L5 6"/>
+                                        <path d="M10 11v6"/>
+                                        <path d="M14 11v6"/>
+                                    </svg>
+                                </button>
                             </form>
                         </td>
                     </tr>

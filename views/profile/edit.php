@@ -35,19 +35,19 @@ $shipVal = static function (string $key) use ($old, $user): string {
     <div class="flex flex-wrap gap-1 mb-8 bg-gray-100 p-1 rounded-xl w-fit">
         <a href="/profile"
            class="px-4 py-2 rounded-lg text-sm font-medium transition
-                  <?= $tab === 'profile' ? 'bg-white text-indigo-700 shadow-sm' : 'text-gray-500 hover:text-gray-700' ?>">
+                  <?= $tab === 'profile' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-500 hover:text-gray-700' ?>">
             Informations
         </a>
         <a href="/profile#addresses"
            onclick="document.getElementById('addresses-section')?.scrollIntoView({behavior:'smooth'});return false;"
            class="px-4 py-2 rounded-lg text-sm font-medium transition
-                  <?= $tab === 'addresses' ? 'bg-white text-indigo-700 shadow-sm' : 'text-gray-500 hover:text-gray-700' ?>">
+                  <?= $tab === 'addresses' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-500 hover:text-gray-700' ?>">
             Adresses
         </a>
         <a href="/profile#password"
            onclick="document.getElementById('password-section')?.scrollIntoView({behavior:'smooth'});return false;"
            class="px-4 py-2 rounded-lg text-sm font-medium transition
-                  <?= $tab === 'password' ? 'bg-white text-indigo-700 shadow-sm' : 'text-gray-500 hover:text-gray-700' ?>">
+                  <?= $tab === 'password' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-500 hover:text-gray-700' ?>">
             Mot de passe
         </a>
     </div>
@@ -56,7 +56,7 @@ $shipVal = static function (string $key) use ($old, $user): string {
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 mb-6">
 
         <div class="flex items-center gap-4 mb-6">
-            <div class="w-14 h-14 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xl shrink-0">
+            <div class="w-14 h-14 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xl shrink-0">
                 <?= mb_strtoupper(mb_substr($user->name ?? '', 0, 1)) ?>
             </div>
             <div>
@@ -65,7 +65,7 @@ $shipVal = static function (string $key) use ($old, $user): string {
                 <span class="inline-flex items-center mt-1 text-xs font-medium px-2 py-0.5 rounded-full
                     <?= ($user->role ?? '') === 'admin'
                         ? 'bg-amber-100 text-amber-700 border border-amber-200'
-                        : 'bg-indigo-50 text-indigo-600 border border-indigo-100' ?>">
+                        : 'bg-blue-50 text-blue-600 border border-blue-100' ?>">
                     <?= htmlspecialchars(ucfirst($user->role ?? 'user'), ENT_QUOTES, 'UTF-8') ?>
                 </span>
             </div>
@@ -81,7 +81,7 @@ $shipVal = static function (string $key) use ($old, $user): string {
                 <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
                 <input type="text" id="name" name="name"
                        value="<?= htmlspecialchars($old['name'] ?? $user->name ?? '', ENT_QUOTES, 'UTF-8') ?>"
-                       class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition
+                       class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition
                               <?= !empty($errors['name']) ? 'border-red-400 bg-red-50' : 'border-gray-200' ?>">
                 <?= $viewEngine->partial('partials/field-error', ['field' => 'name', 'errors' => $errors]) ?>
             </div>
@@ -90,13 +90,13 @@ $shipVal = static function (string $key) use ($old, $user): string {
                 <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Adresse e-mail</label>
                 <input type="email" id="email" name="email"
                        value="<?= htmlspecialchars($old['email'] ?? $user->email ?? '', ENT_QUOTES, 'UTF-8') ?>"
-                       class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition
+                       class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition
                               <?= !empty($errors['email']) ? 'border-red-400 bg-red-50' : 'border-gray-200' ?>">
                 <?= $viewEngine->partial('partials/field-error', ['field' => 'email', 'errors' => $errors]) ?>
             </div>
 
             <button type="submit"
-                    class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2.5 rounded-xl transition shadow text-sm">
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 rounded-xl transition shadow text-sm">
                 Enregistrer les modifications
             </button>
         </form>
@@ -121,7 +121,7 @@ $shipVal = static function (string $key) use ($old, $user): string {
                 <label for="shipping_name" class="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
                 <input type="text" id="shipping_name" name="shipping_name" required
                        value="<?= $shipVal('shipping_name') ?>"
-                       class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition
+                       class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition
                               <?= !empty($errors['shipping_name']) ? 'border-red-400 bg-red-50' : 'border-gray-200' ?>">
                 <?= $viewEngine->partial('partials/field-error', ['field' => 'shipping_name', 'errors' => $errors]) ?>
             </div>
@@ -129,7 +129,7 @@ $shipVal = static function (string $key) use ($old, $user): string {
                 <label for="shipping_line1" class="block text-sm font-medium text-gray-700 mb-1">Adresse</label>
                 <input type="text" id="shipping_line1" name="shipping_line1" required
                        value="<?= $shipVal('shipping_line1') ?>"
-                       class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition
+                       class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition
                               <?= !empty($errors['shipping_line1']) ? 'border-red-400 bg-red-50' : 'border-gray-200' ?>">
                 <?= $viewEngine->partial('partials/field-error', ['field' => 'shipping_line1', 'errors' => $errors]) ?>
             </div>
@@ -138,7 +138,7 @@ $shipVal = static function (string $key) use ($old, $user): string {
                     <label for="shipping_postal" class="block text-sm font-medium text-gray-700 mb-1">Code postal</label>
                     <input type="text" id="shipping_postal" name="shipping_postal" required
                            value="<?= $shipVal('shipping_postal') ?>"
-                           class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition
+                           class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition
                                   <?= !empty($errors['shipping_postal']) ? 'border-red-400 bg-red-50' : 'border-gray-200' ?>">
                     <?= $viewEngine->partial('partials/field-error', ['field' => 'shipping_postal', 'errors' => $errors]) ?>
                 </div>
@@ -146,7 +146,7 @@ $shipVal = static function (string $key) use ($old, $user): string {
                     <label for="shipping_city" class="block text-sm font-medium text-gray-700 mb-1">Ville</label>
                     <input type="text" id="shipping_city" name="shipping_city" required
                            value="<?= $shipVal('shipping_city') ?>"
-                           class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition
+                           class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition
                                   <?= !empty($errors['shipping_city']) ? 'border-red-400 bg-red-50' : 'border-gray-200' ?>">
                     <?= $viewEngine->partial('partials/field-error', ['field' => 'shipping_city', 'errors' => $errors]) ?>
                 </div>
@@ -155,7 +155,7 @@ $shipVal = static function (string $key) use ($old, $user): string {
                 <label for="shipping_country" class="block text-sm font-medium text-gray-700 mb-1">Pays (code ISO)</label>
                 <input type="text" id="shipping_country" name="shipping_country" maxlength="2" required
                        value="<?= $shipVal('shipping_country') ?>"
-                       class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition
+                       class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition
                               <?= !empty($errors['shipping_country']) ? 'border-red-400 bg-red-50' : 'border-gray-200' ?>">
                 <?= $viewEngine->partial('partials/field-error', ['field' => 'shipping_country', 'errors' => $errors]) ?>
             </div>
@@ -177,7 +177,7 @@ $shipVal = static function (string $key) use ($old, $user): string {
                     <label for="billing_name" class="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
                     <input type="text" id="billing_name" name="billing_name"
                            value="<?= $shipVal('billing_name') ?>"
-                           class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition
+                           class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition
                                   <?= !empty($errors['billing_name']) ? 'border-red-400 bg-red-50' : 'border-gray-200' ?>">
                     <?= $viewEngine->partial('partials/field-error', ['field' => 'billing_name', 'errors' => $errors]) ?>
                 </div>
@@ -185,7 +185,7 @@ $shipVal = static function (string $key) use ($old, $user): string {
                     <label for="billing_line1" class="block text-sm font-medium text-gray-700 mb-1">Adresse</label>
                     <input type="text" id="billing_line1" name="billing_line1"
                            value="<?= $shipVal('billing_line1') ?>"
-                           class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition
+                           class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition
                                   <?= !empty($errors['billing_line1']) ? 'border-red-400 bg-red-50' : 'border-gray-200' ?>">
                     <?= $viewEngine->partial('partials/field-error', ['field' => 'billing_line1', 'errors' => $errors]) ?>
                 </div>
@@ -194,7 +194,7 @@ $shipVal = static function (string $key) use ($old, $user): string {
                         <label for="billing_postal" class="block text-sm font-medium text-gray-700 mb-1">Code postal</label>
                         <input type="text" id="billing_postal" name="billing_postal"
                                value="<?= $shipVal('billing_postal') ?>"
-                               class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition
+                               class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition
                                       <?= !empty($errors['billing_postal']) ? 'border-red-400 bg-red-50' : 'border-gray-200' ?>">
                         <?= $viewEngine->partial('partials/field-error', ['field' => 'billing_postal', 'errors' => $errors]) ?>
                     </div>
@@ -202,7 +202,7 @@ $shipVal = static function (string $key) use ($old, $user): string {
                         <label for="billing_city" class="block text-sm font-medium text-gray-700 mb-1">Ville</label>
                         <input type="text" id="billing_city" name="billing_city"
                                value="<?= $shipVal('billing_city') ?>"
-                               class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition
+                               class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition
                                       <?= !empty($errors['billing_city']) ? 'border-red-400 bg-red-50' : 'border-gray-200' ?>">
                         <?= $viewEngine->partial('partials/field-error', ['field' => 'billing_city', 'errors' => $errors]) ?>
                     </div>
@@ -211,14 +211,14 @@ $shipVal = static function (string $key) use ($old, $user): string {
                     <label for="billing_country" class="block text-sm font-medium text-gray-700 mb-1">Pays (code ISO)</label>
                     <input type="text" id="billing_country" name="billing_country" maxlength="2"
                            value="<?= $shipVal('billing_country') ?>"
-                           class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition
+                           class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition
                                   <?= !empty($errors['billing_country']) ? 'border-red-400 bg-red-50' : 'border-gray-200' ?>">
                     <?= $viewEngine->partial('partials/field-error', ['field' => 'billing_country', 'errors' => $errors]) ?>
                 </div>
             </div>
 
             <button type="submit"
-                    class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2.5 rounded-xl transition shadow text-sm">
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 rounded-xl transition shadow text-sm">
                 Enregistrer les adresses
             </button>
         </form>
@@ -238,7 +238,7 @@ $shipVal = static function (string $key) use ($old, $user): string {
             <div>
                 <label for="current_password" class="block text-sm font-medium text-gray-700 mb-1">Mot de passe actuel</label>
                 <input type="password" id="current_password" name="current_password" autocomplete="current-password"
-                       class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition
+                       class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition
                               <?= !empty($errors['current_password']) ? 'border-red-400 bg-red-50' : 'border-gray-200' ?>"
                        placeholder="••••••••">
                 <?= $viewEngine->partial('partials/field-error', ['field' => 'current_password', 'errors' => $errors]) ?>
@@ -249,7 +249,7 @@ $shipVal = static function (string $key) use ($old, $user): string {
                     Nouveau mot de passe <span class="text-gray-400 font-normal">(min. 8 caractères)</span>
                 </label>
                 <input type="password" id="password" name="password" autocomplete="new-password" minlength="8"
-                       class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition
+                       class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition
                               <?= !empty($errors['password']) ? 'border-red-400 bg-red-50' : 'border-gray-200' ?>"
                        placeholder="••••••••">
                 <?= $viewEngine->partial('partials/field-error', ['field' => 'password', 'errors' => $errors]) ?>
@@ -258,7 +258,7 @@ $shipVal = static function (string $key) use ($old, $user): string {
             <div>
                 <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-1">Confirmer le nouveau mot de passe</label>
                 <input type="password" id="password_confirmation" name="password_confirmation" autocomplete="new-password"
-                       class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition
+                       class="w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition
                               <?= !empty($errors['password_confirmation']) ? 'border-red-400 bg-red-50' : 'border-gray-200' ?>"
                        placeholder="••••••••">
                 <?= $viewEngine->partial('partials/field-error', ['field' => 'password_confirmation', 'errors' => $errors]) ?>

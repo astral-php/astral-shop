@@ -20,7 +20,7 @@ if ($pages <= 1) {
 
 $url = fn(int $page) => $baseUrl . $query . 'page=' . $page;
 $linkClass = 'px-3 py-1.5 rounded-lg text-sm font-medium transition';
-$activeClass = 'bg-indigo-600 text-white shadow';
+$activeClass = 'bg-blue-600 text-white shadow';
 $inactiveClass = 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200';
 $arrowClass = 'px-3 py-1.5 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 transition font-medium';
 ?>

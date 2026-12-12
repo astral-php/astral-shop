@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3079dc26e7d21c4bf87f23bec41d7b31",
+    "content-hash": "164df390634f083065dc0bdcd1f5ba4b",
     "packages": [
         {
             "name": "astral-php/astral-core",
@@ -60,6 +60,135 @@
                 "source": "https://github.com/astral-php/astral-core/tree/2.1.2"
             },
             "time": "2026-10-31T09:00:45+00:00"
+        },
+        {
+            "name": "astral-php/astral-nova-css",
+            "version": "1.8.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/astral-php/astral-nova-css.git",
+                "reference": "a78c975936ca528a7c50317b27fd4a1e92f7b7e1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/astral-php/astral-nova-css/zipball/a78c975936ca528a7c50317b27fd4a1e92f7b7e1",
+                "reference": "a78c975936ca528a7c50317b27fd4a1e92f7b7e1",
+                "shasum": ""
+            },
+            "type": "library",
+            "extra": {
+                "nova": {
+                    "build": "dist/nova.css",
+                    "assets": "src/",
+                    "themes": "src/themes/palettes/",
+                    "layouts": "src/layouts/",
+                    "utilities": "src/utilities/",
+                    "components": "src/components/",
+                    "javascript": "src/javascript/",
+                    "motion_css": "dist/nova-motion.min.css",
+                    "stylesheet": "src/core/index.css",
+                    "accessibility": "src/core/accessibility.css",
+                    "javascript_iife": "dist/nova.iife.min.js",
+                    "motion_javascript_iife": "dist/nova-motion.iife.min.js"
+                }
+            },
+            "autoload": {
+                "psr-4": []
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Framework-agnostic CSS design system and theme assets for Astral applications.",
+            "homepage": "https://github.com/astral-php/astral-nova-css",
+            "keywords": [
+                "astral",
+                "css",
+                "design-system",
+                "themes",
+                "ui"
+            ],
+            "support": {
+                "issues": "https://github.com/astral-php/astral-nova-css/issues",
+                "source": "https://github.com/astral-php/astral-nova-css"
+            },
+            "time": "2026-12-11T15:43:19+00:00"
+        },
+        {
+            "name": "astral-php/astral-nova-design",
+            "version": "1.5.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/astral-php/astral-nova-design.git",
+                "reference": "e4592c016d350f113ed9c7f83237e9e5745f9de6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/astral-php/astral-nova-design/zipball/e4592c016d350f113ed9c7f83237e9e5745f9de6",
+                "reference": "e4592c016d350f113ed9c7f83237e9e5745f9de6",
+                "shasum": ""
+            },
+            "require": {
+                "astral-php/astral-nova-css": "^1.8",
+                "astral-php/astral-nova-icons": "^1.0",
+                "astral-php/astral-template-nova": "^1.3",
+                "php": "^8.3"
+            },
+            "type": "metapackage",
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Meta-package Nova Design : CSS + icons + Template Nova alignés pour les applications Astral.",
+            "homepage": "https://github.com/astral-php/astral-nova-design",
+            "keywords": [
+                "astral",
+                "design-system",
+                "metapackage",
+                "nova",
+                "ui"
+            ],
+            "support": {
+                "issues": "https://github.com/astral-php/astral-nova-design/issues",
+                "source": "https://github.com/astral-php/astral-nova-design"
+            },
+            "time": "2026-12-11T15:43:48+00:00"
+        },
+        {
+            "name": "astral-php/astral-nova-icons",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/astral-php/astral-nova-icons.git",
+                "reference": "6c6500819dedcafba55483df879c6a058c937c41"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/astral-php/astral-nova-icons/zipball/6c6500819dedcafba55483df879c6a058c937c41",
+                "reference": "6c6500819dedcafba55483df879c6a058c937c41",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.3"
+            },
+            "type": "library",
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Optional Nova SVG icon sprite and sizing CSS for Astral applications.",
+            "homepage": "https://github.com/astral-php/astral-nova-icons",
+            "keywords": [
+                "astral",
+                "icons",
+                "nova",
+                "svg"
+            ],
+            "support": {
+                "issues": "https://github.com/astral-php/astral-nova-icons/issues",
+                "source": "https://github.com/astral-php/astral-nova-icons"
+            },
+            "time": "2026-11-10T16:25:48+00:00"
         },
         {
             "name": "astral-php/astral-payment",
@@ -314,6 +443,54 @@
                 "template",
                 "ui"
             ]
+        },
+        {
+            "name": "astral-php/astral-template-nova",
+            "version": "1.3.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/astral-php/astral-template-nova.git",
+                "reference": "00c38b0448f3bc596e5d1d1a2f66088fbf9d09c3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/astral-php/astral-template-nova/zipball/00c38b0448f3bc596e5d1d1a2f66088fbf9d09c3",
+                "reference": "00c38b0448f3bc596e5d1d1a2f66088fbf9d09c3",
+                "shasum": ""
+            },
+            "require": {
+                "astral-php/astral-nova-css": "^1.6",
+                "astral-php/astral-nova-icons": "^1.0",
+                "php": "^8.3"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^9.6 || ^10.5 || ^11.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Astral\\TemplateNova\\": "src/Astral/TemplateNova/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Nova Premium layouts and reusable PHP view partials for Astral applications (Nova CSS 1.6+).",
+            "homepage": "https://github.com/astral-php/astral-template-nova",
+            "keywords": [
+                "astral",
+                "layouts",
+                "nova",
+                "partials",
+                "php",
+                "template"
+            ],
+            "support": {
+                "issues": "https://github.com/astral-php/astral-template-nova/issues",
+                "source": "https://github.com/astral-php/astral-template-nova"
+            },
+            "time": "2026-12-06T11:53:22+00:00"
         },
         {
             "name": "astral-php/astral-worker",

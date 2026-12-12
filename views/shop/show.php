@@ -47,7 +47,7 @@ $src    = $product->imageSrc();
         <?php $isAdmin = $auth->check() && $auth->is(\Core\Auth\Role::Admin); ?>
         <?php if (!$isAdmin): ?>
             <?php if ($product->inStock()): ?>
-                <form method="POST" action="/panier/ajouter" class="form-stack" style="max-width:16rem;margin-bottom:1.25rem">
+                <form method="POST" action="/panier/ajouter" class="form-stack product-detail__buy">
                     <?= $csrf->field() ?>
                     <input type="hidden" name="product_id" value="<?= (int) $product->id ?>">
                     <input type="hidden" name="redirect" value="/panier">
@@ -56,7 +56,7 @@ $src    = $product->imageSrc();
                         <input class="input" type="number" id="qty" name="qty" min="1"
                                max="<?= (int) $product->stock ?>" value="1">
                     </div>
-                    <button type="submit" class="btn-block">Ajouter au panier</button>
+                    <button type="submit" class="nova-btn nova-btn-primary product-detail__add">Ajouter au panier</button>
                 </form>
             <?php else: ?>
                 <p class="product-detail__stock-hint" style="margin-bottom:1rem">

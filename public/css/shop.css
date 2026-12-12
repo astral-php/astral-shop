@@ -1,15 +1,175 @@
-/* Astral Shop — identité Nova-like (indigo, distincte du vert starter/blog) */
-:root {
-  --ink: #0f172a;
-  --muted: #64748b;
-  --paper: #f8fafc;
-  --panel: #ffffff;
-  --line: #e2e8f0;
-  --accent: #4f46e5;
-  --accent-soft: #eef2ff;
-  --shop-primary: var(--accent);
-  --shop-radius: 0.75rem;
-  --shop-radius-btn: 0.55rem;
+/* Astral Shop — compositions storefront (Nova CSS 1.8 tokens) */
+:root,
+[data-nova-theme] {
+  --ink: var(--nova-text, #0f172a);
+  --muted: var(--nova-text-muted, #64748b);
+  --paper: var(--nova-background, #f8fafc);
+  --panel: var(--nova-surface-elevated, var(--nova-surface, #fff));
+  --line: var(--nova-border, #e2e8f0);
+  --accent: var(--nova-primary, #2563eb);
+  --accent-soft: var(--nova-primary-soft, #eff6ff);
+  --shop-primary: var(--nova-primary, #2563eb);
+  --shop-radius: var(--nova-radius-lg, 0.75rem);
+  --shop-radius-btn: var(--nova-radius-md, 0.55rem);
+}
+
+/* Shell storefront */
+.shop-app {
+  margin: 0;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  background: var(--nova-background, var(--paper));
+  color: var(--nova-text, var(--ink));
+  font-family: var(--nova-font-family, system-ui, sans-serif);
+}
+
+.shop-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--nova-border, var(--line));
+  background: color-mix(in srgb, var(--nova-surface, #fff) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.shop-topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+}
+
+.shop-brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  color: var(--nova-text, var(--ink));
+  text-decoration: none;
+}
+
+.shop-brand:hover {
+  color: var(--nova-primary, var(--accent));
+  text-decoration: none;
+}
+
+.shop-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+.shop-nav-user {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--nova-text-muted, var(--muted));
+}
+
+.shop-nav-form {
+  display: inline;
+  margin: 0;
+}
+
+/* Ne pas forcer width:100% ici : ça écrase .nova-container (min(100%-2rem, --nova-container-width)). */
+.shop-main.nova-container {
+  flex: 1;
+  box-sizing: border-box;
+  min-width: 0;
+  padding-block: 1.75rem 3rem;
+  width: min(100% - 2rem, var(--nova-container-width, 74rem));
+  margin-inline: auto;
+}
+
+.shop-main > .nova-alert {
+  margin-bottom: 1rem;
+}
+
+.shop-footer {
+  border-top: 1px solid var(--nova-border, var(--line));
+  padding-block: 1.25rem 2rem;
+  font-size: 0.85rem;
+  color: var(--nova-text-muted, var(--muted));
+}
+
+.shop-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+}
+
+.shop-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Compat boutons legacy → look Nova */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--nova-radius-md, 0.5rem);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--nova-primary, var(--accent));
+  color: var(--nova-primary-contrast, #fff);
+  border-color: var(--nova-primary, var(--accent));
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--nova-primary-hover, var(--accent));
+  border-color: var(--nova-primary-hover, var(--accent));
+  color: var(--nova-primary-contrast, #fff);
+  text-decoration: none;
+  filter: none;
+}
+
+.btn-ghost,
+.btn-secondary {
+  background: var(--nova-surface, var(--panel));
+  color: var(--nova-text, var(--ink));
+  border-color: var(--nova-border, var(--line));
+}
+
+.btn-ghost:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--nova-primary, var(--accent));
+  color: var(--nova-primary, var(--accent));
+  text-decoration: none;
+}
+
+.btn:disabled,
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-nav-account {
+  border-color: var(--nova-border, var(--line));
+  background: var(--nova-primary-soft, var(--accent-soft));
+  color: var(--nova-primary, var(--accent));
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
 }
 
 /* Formulaires (boutique + back-office) */
@@ -208,37 +368,44 @@ header nav a.btn-nav-account:hover {
   margin-top: 0.5rem;
 }
 
-.wrap { max-width: 1120px; }
+.wrap { max-width: var(--nova-container-width, 72rem); }
 
-.shop-hero { padding: 1.75rem 0 1rem; }
+.shop-hero {
+  margin: 0;
+}
 .shop-hero--nova {
   position: relative;
-  padding: 2.75rem 1.75rem 2.5rem;
-  border-radius: 1.25rem;
-  background:
-    linear-gradient(135deg, #eef2ff 0%, #f8fafc 48%, #e0e7ff 100%);
-  border: 1px solid var(--line);
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--nova-radius-xl, 1rem);
+  background: var(--nova-surface-elevated, var(--panel));
+  border: 1px solid var(--nova-border, var(--line));
   overflow: hidden;
 }
 .shop-hero--nova::after {
   content: "";
   position: absolute;
-  right: -8%;
-  top: -30%;
-  width: 42%;
-  height: 160%;
-  background: radial-gradient(circle, rgba(79, 70, 229, 0.16), transparent 70%);
+  inset: auto -10% -40% auto;
+  width: min(28rem, 55%);
+  height: 120%;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--nova-primary, var(--accent)) 14%, transparent),
+    transparent 70%
+  );
   pointer-events: none;
 }
-.shop-hero__copy { position: relative; z-index: 1; max-width: 36rem; }
+.shop-hero__copy { position: relative; z-index: 1; max-width: 38rem; }
 .shop-hero h1 {
-  font-family: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
-  font-size: clamp(1.9rem, 4.2vw, 2.75rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--nova-font-display, var(--nova-font-family, system-ui, sans-serif));
+  font-size: clamp(1.85rem, 4vw, 2.65rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
   line-height: 1.12;
   margin: 0 0 0.85rem;
-  color: var(--ink);
+  color: var(--nova-text, var(--ink));
+}
+.shop-hero__title--page {
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
 }
 .shop-hero__actions {
   display: flex;
@@ -247,26 +414,27 @@ header nav a.btn-nav-account:hover {
   margin-top: 1.5rem;
 }
 .eyebrow {
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--nova-primary, var(--accent));
   font-weight: 600;
   margin: 0 0 0.75rem;
 }
 .lead {
   font-size: 1.05rem;
-  color: var(--muted);
-  max-width: 38rem;
+  color: var(--nova-text-muted, var(--muted));
+  max-width: 40rem;
   line-height: 1.6;
   margin: 0;
 }
 .section-title {
-  font-family: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+  font-family: var(--nova-font-display, var(--nova-font-family, system-ui, sans-serif));
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 650;
   margin: 2.25rem 0 1rem;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  color: var(--nova-text, var(--ink));
 }
 .section-more { margin-top: 1.5rem; }
 
@@ -274,7 +442,7 @@ header nav a.btn-nav-account:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin: 1.5rem 0 1.25rem;
+  margin: 2.25rem 0 1.5rem;
 }
 .cat-pill {
   display: inline-block;
@@ -302,17 +470,16 @@ header nav a.btn-nav-account:hover {
 .product-card {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--line);
+  border: 1px solid var(--nova-border, var(--line));
   border-radius: var(--shop-radius);
-  background: var(--panel);
+  background: var(--nova-surface-elevated, var(--panel));
   overflow: hidden;
   color: inherit;
-  transition: transform .2s ease, border-color .2s, box-shadow .2s;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .product-card:hover {
-  border-color: #c7d2fe;
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
-  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--nova-primary, var(--accent)) 35%, var(--nova-border, var(--line)));
+  box-shadow: var(--nova-shadow-elevated, 0 8px 24px rgb(15 23 42 / 6%));
 }
 .product-card__link {
   display: flex;
@@ -333,8 +500,9 @@ header nav a.btn-nav-account:hover {
   text-align: center;
 }
 .product-card__media {
+  position: relative;
   aspect-ratio: 1 / 1;
-  background: #eef2ff;
+  background: var(--nova-primary-soft, var(--accent-soft));
   overflow: hidden;
 }
 .product-card__media img {
@@ -350,10 +518,9 @@ header nav a.btn-nav-account:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    linear-gradient(145deg, #eef2ff 0%, #e0e7ff 100%);
-  color: var(--shop-primary);
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background: var(--nova-primary-soft, var(--accent-soft));
+  color: var(--nova-primary, var(--shop-primary));
+  font-family: var(--nova-font-display, system-ui, sans-serif);
   font-size: 2.5rem;
   font-weight: 700;
 }
@@ -390,6 +557,8 @@ header nav a.btn-nav-account:hover {
   gap: 1.75rem;
   grid-template-columns: 1fr;
   padding-top: 0.5rem;
+  width: 100%;
+  min-width: 0;
 }
 @media (min-width: 768px) {
   .product-detail { grid-template-columns: 1fr 1fr; align-items: start; }
@@ -430,6 +599,19 @@ header nav a.btn-nav-account:hover {
   font-size: 0.85rem;
   color: var(--muted);
   margin: 0 0 1.25rem;
+}
+
+.product-detail__buy {
+  max-width: 20rem;
+  margin-bottom: 1.25rem;
+}
+
+.product-detail__add {
+  width: 100%;
+}
+
+.product-detail__info {
+  min-width: 0;
 }
 
 .empty-state {
@@ -479,10 +661,11 @@ header nav a.btn-nav-account:hover {
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
+  gap: 0.4rem;
   align-items: center;
+  justify-content: flex-end;
 }
-.actions form { margin: 0; display: inline; }
+.actions form { margin: 0; display: inline-flex; }
 .link-danger {
   background: none;
   border: none;
@@ -491,6 +674,56 @@ header nav a.btn-nav-account:hover {
   font: inherit;
   cursor: pointer;
   text-decoration: underline;
+}
+
+.admin-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 0.55rem;
+  border: 1px solid #dbe3f0;
+  background: #f8fafc;
+  color: #334155;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-icon-btn:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.admin-icon-btn:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.admin-icon-btn--danger {
+  color: #b42318;
+  border-color: #f5c2c0;
+  background: #fff5f5;
+}
+
+.admin-icon-btn--danger:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #991b1b;
+  box-shadow: 0 1px 2px rgba(185, 35, 24, 0.08);
+}
+
+.admin-icon-btn--danger:focus-visible {
+  outline-color: #dc2626;
+}
+
+.admin-icon-btn svg {
+  display: block;
+  flex-shrink: 0;
 }
 .badge-muted {
   display: inline-block;
@@ -501,6 +734,199 @@ header nav a.btn-nav-account:hover {
   background: #eef2ef;
   color: var(--muted);
   font-weight: 600;
+}
+
+/* Pages légales */
+.legal-page {
+  max-width: 46rem;
+}
+
+.legal-page__head h1 {
+  margin: 0 0 1rem;
+  font-family: var(--nova-font-display, Georgia, serif);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--nova-text, var(--ink));
+}
+
+.legal-page__disclaimer {
+  font-size: 0.85rem;
+  color: var(--nova-text-muted, var(--muted));
+  margin: 0 0 1.25rem;
+  line-height: 1.5;
+  padding: 0.75rem 0.9rem;
+  border-left: 3px solid var(--nova-border, var(--line));
+  background: var(--nova-primary-soft, rgba(15, 23, 42, 0.03));
+}
+
+.legal-page__disclaimer strong {
+  color: var(--nova-text, var(--ink));
+}
+
+.legal-page__body {
+  line-height: 1.65;
+  color: var(--nova-text-muted, var(--muted));
+  font-size: 0.95rem;
+}
+
+.legal-page__body h2 {
+  color: var(--nova-text, var(--ink));
+  font-size: 1.1rem;
+  font-weight: 650;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.legal-page__body h2:first-child {
+  margin-top: 0;
+}
+
+.legal-page__body strong {
+  color: var(--nova-text, var(--ink));
+}
+
+.legal-page__body .nova-link {
+  color: var(--nova-primary, #2563eb);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--nova-primary, #2563eb) 35%, transparent);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.legal-page__body .nova-link:hover {
+  color: var(--nova-primary-hover, #1d4ed8);
+  border-bottom-color: currentColor;
+}
+
+.legal-page__nav,
+.legal-page__related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.shop-cart__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.shop-cart__head h1 {
+  margin: 0;
+  font-family: var(--nova-font-display, Georgia, serif);
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--nova-text, var(--ink));
+}
+
+.cart-product {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 28rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cart-product:hover {
+  text-decoration: none;
+  color: inherit;
+}
+
+.cart-product:hover .cart-product__name {
+  color: var(--nova-primary, var(--accent));
+  text-decoration: underline;
+}
+
+.cart-product__media {
+  flex: 0 0 3.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--nova-radius-md, 0.5rem);
+  border: 1px solid var(--nova-border, var(--line));
+  background: var(--nova-primary-soft, var(--accent-soft));
+  overflow: hidden;
+}
+
+.cart-product__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-product__placeholder {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--nova-primary, var(--accent));
+}
+
+.cart-product__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.cart-product__cat {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nova-text-muted, var(--muted));
+}
+
+.cart-product__name {
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--nova-text, var(--ink));
+}
+
+.cart-product__hint {
+  font-size: 0.75rem;
+  color: var(--nova-primary, var(--accent));
+}
+
+.cart-line-msg {
+  margin: 0.45rem 0 0;
+}
+
+.cart-table__action {
+  width: 3.25rem;
+  text-align: center;
+}
+
+.cart-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--nova-danger, #b42318) 28%, var(--nova-border, #e2e8f0));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--nova-danger, #b42318) 10%, #fff);
+  color: var(--nova-danger, #b42318);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.cart-remove:hover {
+  background: color-mix(in srgb, var(--nova-danger, #b42318) 18%, #fff);
+  border-color: var(--nova-danger, #b42318);
+}
+
+.cart-remove__icon {
+  display: block;
 }
 
 .cart-qty-form {
@@ -591,25 +1017,23 @@ header nav a.btn-nav-account:hover {
   color: var(--muted);
 }
 
-.cat-pills {
-  display: flex;
-  flex-wrap: wrap;
+/* Filtres admin (ne pas écraser le margin storefront des .cat-pills). */
+.admin-filters .cat-pills {
   gap: 0.4rem;
   margin: 0 0 0.85rem;
 }
-.cat-pill {
-  display: inline-block;
+.admin-filters .cat-pill {
   padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--ink);
   font-size: 0.8rem;
   font-weight: 600;
+  color: var(--ink);
+}
+.admin-filters .cat-pill:hover {
+  border-color: color-mix(in srgb, var(--nova-primary, var(--accent)) 40%, var(--line));
+  background: var(--accent-soft);
   text-decoration: none;
 }
-.cat-pill:hover { border-color: #c7d2fe; background: var(--accent-soft); text-decoration: none; }
-.cat-pill.is-active {
+.admin-filters .cat-pill.is-active {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;

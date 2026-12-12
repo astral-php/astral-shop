@@ -27,7 +27,7 @@
             <div class="field">
                 <div class="field-row">
                     <label for="password">Mot de passe</label>
-                    <a class="link-quiet" href="/forgot-password">Mot de passe oublié ?</a>
+                    <a class="nova-link link-quiet" href="/forgot-password">Mot de passe oublié ?</a>
                 </div>
                 <input type="password" id="password" name="password" autocomplete="current-password"
                        class="input<?= !empty($errors['password']) ? ' is-invalid' : '' ?>"
@@ -40,7 +40,7 @@
 
         <p class="auth-footer">
             Pas encore de compte ?
-            <a href="/register<?= !empty($redirect) && $redirect !== '/' ? '?redirect=' . rawurlencode((string) $redirect) : '' ?>">Créer un compte</a>
+            <a class="nova-link" href="/register<?= !empty($redirect) && $redirect !== '/' ? '?redirect=' . rawurlencode((string) $redirect) : '' ?>">Créer un compte</a>
         </p>
     </div>
 </div>

@@ -1,8 +1,8 @@
 </div>
-    <p class="admin-nav" style="margin-top:2rem">
-        <a href="/cgv">CGV</a> ·
-        <a href="/mentions-legales">Mentions</a> ·
-        <a href="/retours">Retours</a> ·
-        <a href="/confidentialite">Confidentialité</a>
-    </p>
+    <nav class="legal-page__nav" aria-label="Pages légales">
+        <a class="nova-btn nova-btn-outline nova-btn-sm" href="/cgv">CGV</a>
+        <a class="nova-btn nova-btn-outline nova-btn-sm" href="/mentions-legales">Mentions</a>
+        <a class="nova-btn nova-btn-outline nova-btn-sm" href="/retours">Retours</a>
+        <a class="nova-btn nova-btn-outline nova-btn-sm" href="/confidentialite">Confidentialité</a>
+    </nav>
 </section>

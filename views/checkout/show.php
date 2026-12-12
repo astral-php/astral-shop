@@ -16,7 +16,7 @@ $billingSame = ((string) ($old['billing_same_as_shipping'] ?? '1')) !== '0';
     $checkoutStep = 'identification';
     require dirname(__DIR__) . '/partials/checkout-steps.php';
     ?>
-    <p class="admin-nav"><a href="/panier">← Panier</a></p>
+    <p class="admin-nav"><a class="nova-link" href="/panier">← Panier</a></p>
 
     <div class="cart-summary" style="margin-bottom:1.25rem">
         <p style="margin:0 0 0.75rem;font-weight:600">Récapitulatif</p>
@@ -41,7 +41,7 @@ $billingSame = ((string) ($old['billing_same_as_shipping'] ?? '1')) !== '0';
 
         <h2 class="section-title" style="margin-top:0">Adresse de livraison</h2>
         <p class="product-detail__note" style="margin:0 0 1rem">
-            Préremplie depuis <a href="/profile">votre profil</a> si renseignée.
+            Préremplie depuis <a class="nova-link" href="/profile">votre profil</a> si renseignée.
         </p>
 
         <div class="field">
