@@ -7,6 +7,8 @@ et ce projet adhère au [Versionnage Sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [2.1.0] — 2026-12-13
+
 ### Modifié
 
 - **Shop 2.2c — storefront Nova 1.8** : `astral-nova-design ^1.5`, CDN `nova-css@1.8.0` (sans `nova:publish`), layout `data-nova-*` Premium pale.
