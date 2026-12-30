@@ -3,10 +3,11 @@
 Boutique e-commerce pour l’écosystème [Astral](https://github.com/astral-php) — catalogue, panier, checkout, Stripe, frais de port, facture PDF, remboursements et retours colis.
 
 [![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net)
-[![Version](https://img.shields.io/badge/version-2.1.0-blue)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.1.1-blue)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-PHPUnit-9933CC)](./phpunit.xml)
 
+> **2.1.1** — sans clé Stripe, les pages de commandes ne répondent plus 500.  
 > **2.1.0** — storefront **Nova CSS 1.8** (CDN) · meta `astral-nova-design ^1.5` · admin Tailwind reporté.  
 > **1.5.0** — worker (mail/PDF), stock idempotent, cache catalogue, checklist prod.  
 

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "164df390634f083065dc0bdcd1f5ba4b",
+    "content-hash": "8fa4d46f9137263760befed118eb5f6a",
     "packages": [
         {
             "name": "astral-php/astral-core",
@@ -200,7 +200,7 @@
             },
             "dist": {
                 "type": "zip",
-                "url": "https://github.com/astral-php/astral-payment/archive/refs/tags/0.2.0.zip",
+                "url": "https://api.github.com/repos/astral-php/astral-payment/zipball/0.2.0",
                 "reference": "0.2.0",
                 "shasum": ""
             },
@@ -266,7 +266,7 @@
             },
             "dist": {
                 "type": "zip",
-                "url": "https://github.com/astral-php/astral-paypal/archive/refs/tags/0.2.0.zip",
+                "url": "https://api.github.com/repos/astral-php/astral-paypal/zipball/0.2.0",
                 "reference": "0.2.0",
                 "shasum": ""
             },
@@ -334,7 +334,7 @@
             },
             "dist": {
                 "type": "zip",
-                "url": "https://github.com/astral-php/astral-shipping/archive/refs/tags/0.6.0.zip",
+                "url": "https://api.github.com/repos/astral-php/astral-shipping/zipball/0.6.0",
                 "reference": "0.6.0",
                 "shasum": ""
             },
@@ -405,7 +405,7 @@
             },
             "dist": {
                 "type": "zip",
-                "url": "https://github.com/astral-php/astral-template/archive/refs/tags/0.2.0.zip",
+                "url": "https://api.github.com/repos/astral-php/astral-template/zipball/0.2.0",
                 "reference": "0.2.0",
                 "shasum": ""
             },
@@ -502,7 +502,7 @@
             },
             "dist": {
                 "type": "zip",
-                "url": "https://github.com/astral-php/astral-worker/archive/refs/tags/0.2.0.zip",
+                "url": "https://api.github.com/repos/astral-php/astral-worker/zipball/0.2.0",
                 "reference": "0.2.0",
                 "shasum": ""
             },

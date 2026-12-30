@@ -7,6 +7,8 @@ et ce projet adhère au [Versionnage Sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [2.1.1] — 2026-12-30
+
 ### Corrigé
 
 - Sans `STRIPE_SECRET_KEY`, les pages de commandes (client et admin) répondaient 500 ; elles s’affichent, et le paiement par carte reste refusé avec un message.
